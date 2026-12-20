@@ -1,36 +1,277 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>マップ・コパイロット</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#F4EEDF;color:#14245a;font:16px/1.85 "Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
-main{max-width:720px;margin:0 auto;padding:20px 16px 210px}h1{font:700 26px/1.4 "Hiragino Mincho ProN","Yu Mincho",serif;text-align:center;margin:8px 0}
-.sub{text-align:center;font-size:14px;margin:0 0 14px}.nota{background:#FBF7EC;border:1px solid #34436b55;border-radius:12px;padding:12px 14px;font-size:13px}
-.m{border-radius:14px;padding:12px 15px;margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}.u{background:#14245a;color:#fff;margin-left:36px}
-.a{background:#FFFDF7;border:1px solid #34436b44}.chips{margin-top:10px;font-size:12px;color:#7a2233;border-top:1px solid #34436b22;padding-top:6px}
-.ej{display:block;width:100%;text-align:left;background:#FFFDF7;border:1px dashed #7a2233;border-radius:10px;color:#14245a;font:inherit;font-size:14px;padding:10px 12px;margin:8px 0;cursor:pointer}
-form{position:fixed;left:0;right:0;bottom:0;background:#F4EEDF;border-top:1px solid #34436b44;padding:10px 16px}
-.f{max-width:720px;margin:0 auto}textarea{width:100%;height:84px;font:inherit;border:1px solid #34436b77;border-radius:10px;padding:10px;background:#fff;color:#14245a}
-.b{display:flex;gap:8px}button.e{flex:1;background:#7a2233;color:#fff;border:0;border-radius:10px;padding:12px;font:700 16px/1 inherit;cursor:pointer}
-button.n{background:none;border:1px solid #14245a;color:#14245a;border-radius:10px;padding:0 14px;cursor:pointer}button:disabled{opacity:.5}</style>
-<main><h1>マップ・コパイロット</h1><p class="sub">『人間関係アトラス』120の地図をもとに、面談の準備をお手伝いします</p>
-<div class="nota">事例の概要を書くと、使う地図・進め方・問い・宿題を提案します。<br>・<b>個人が特定できる情報は入力しないでください</b>（入力内容は外部のAIサービスで処理されます）。<br>・AIによる提案です。診断は行いません。最終的な判断はご自身で行ってください。<br>・<b>このページをブックマークしてください。</b></div>
-<div id="ejemplos"></div><div id="log"></div></main>
-<form id="f"><div class="f"><textarea id="t" maxlength="1500" placeholder="例：40代の夫婦。家事の分担で毎週同じ喧嘩になる。妻は詰め寄り、夫は黙る。"></textarea>
-<div class="b"><button class="e" id="e">送信する</button><button type="button" class="n" id="n">新しい事例</button></div></div></form>
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>マップ・コパイロット｜人間関係アトラス</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;800&display=swap">
+<style>
+:root{--navy:#111c3d;--navy2:#1d2c57;--paper:#f6f0e1;--card:#fffcf4;--gold:#b58a46;--goldl:#e3c98f;--wine:#832d3c;--slate:#3d5c86;--line:#d9ccb0;--ink:#1c2547}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:15.5px/1.9 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+h1,h2,h3,.min{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.55;font-feature-settings:"palt"}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,28,61,.55),rgba(17,28,61,.25) 45%,var(--navy))}
+.hero .wrap{position:relative;z-index:1;text-align:center;padding-top:34px;padding-bottom:74px}
+.marca{font-size:11.5px;letter-spacing:.42em;color:var(--goldl)}
+.hero h1{font-size:clamp(30px,8vw,52px);font-weight:800;margin:10px 0 4px;letter-spacing:.04em}
+.regla{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--goldl);margin:8px 0}
+.regla::before,.regla::after{content:"";width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--goldl))}
+.regla::after{transform:scaleX(-1)}
+.hero p{font-size:14.5px;color:#e8e4da}
+.sellos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.sellos span{font-size:12px;border:1px solid rgba(227,201,143,.45);border-radius:99px;padding:2px 14px;background:rgba(17,28,61,.55)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 44px -26px rgba(17,28,61,.45);padding:24px 20px;margin:18px 0;position:relative}
+.intake{margin-top:-46px;z-index:2}
+.panel::before{content:"";position:absolute;inset:6px;border:1px solid rgba(181,138,70,.28);border-radius:15px;pointer-events:none}
+.paso{display:flex;align-items:center;gap:10px;margin:4px 0 12px;position:relative}
+.paso b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--goldl);display:grid;place-items:center;font-size:13px}
+.paso h2{font-size:17px}
+.paso small{font-size:11.5px;color:#7a7566}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px;position:relative}
+.rel button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 6px 8px;transition:.18s}
+.rel img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:9px;display:block}
+.rel span{display:block;font-size:12.5px;font-weight:700;margin-top:5px;line-height:1.5}
+.rel button[aria-pressed=true]{border-color:var(--wine);box-shadow:0 0 0 2px var(--wine);background:#fdf4ef}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;position:relative}
+.chips button{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 16px;font-size:13px}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+textarea,input{width:100%;font:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);position:relative}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--gold);border-color:transparent}
+.ej{font-size:12.5px;margin:8px 0 18px;position:relative}
+.ej button{background:none;border:0;border-bottom:1px dashed var(--wine);color:var(--wine);margin-right:12px;font-size:12.5px}
+.cta{display:block;width:100%;border:0;border-radius:99px;padding:16px;background:linear-gradient(135deg,var(--navy2),var(--wine));color:#fff;font:800 18px/1.4 "Shippori Mincho","Yu Mincho",serif;letter-spacing:.12em;box-shadow:0 14px 30px -14px rgba(131,45,60,.8);position:relative}
+.cta:disabled{opacity:.45;box-shadow:none}
+.priv{font-size:11.5px;color:#777160;text-align:center;margin-top:10px;position:relative}
+.cargando{text-align:center;padding:46px 20px}
+.cargando svg{width:104px;height:104px}
+.aguja{transform-origin:60px 60px;animation:giro 2.6s cubic-bezier(.6,-.3,.4,1.3) infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.cargando p{margin-top:14px;font-size:15px}
+.portada{border-radius:22px;overflow:hidden;background:var(--navy);color:#fff;margin:22px 0 18px;box-shadow:0 22px 46px -26px rgba(17,28,61,.7)}
+.portada img{width:100%;aspect-ratio:16/8.4;object-fit:cover;display:block}
+.portada div{padding:18px 20px 22px;text-align:center}
+.cod{display:inline-block;font-size:12px;letter-spacing:.16em;border:1px solid var(--goldl);color:var(--goldl);border-radius:99px;padding:0 14px}
+.portada h2{font-size:clamp(23px,6vw,32px);margin:10px 0 8px}
+.portada p{font-size:14.5px;color:#e6e1d4;max-width:600px;margin:0 auto}
+.tit{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:14px;position:relative}
+.tit::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.alerta{background:#7d1f2b;color:#fff;border-radius:18px;padding:18px 20px;margin:18px 0}
+.alerta h3{font-size:18px}
+.alerta .tel{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.alerta a{display:block;background:rgba(255,255,255,.13);border-radius:12px;padding:7px 12px;color:#fff;text-decoration:none;font-size:12px;line-height:1.5}
+.alerta a b{display:block;font-size:18px;letter-spacing:.04em}
+.ciclo{display:grid;grid-template-columns:1fr;gap:6px;position:relative}
+.lado{border-radius:16px;padding:14px 16px;border:1px solid;background:#fff;text-align:center}
+.lado h4{font:800 17px/1.5 "Shippori Mincho","Yu Mincho",serif}
+.lado small{display:block;font-size:11px;letter-spacing:.14em;margin-top:6px;opacity:.7}
+.lado.a{border-color:var(--wine);color:var(--wine)}
+.lado.b{border-color:var(--slate);color:var(--slate)}
+.lazo{width:150px;margin:0 auto;display:block}
+.lazo path{fill:none;stroke-width:9;stroke-linecap:round}
+.flujo{stroke-dasharray:6 16;stroke:#fff;stroke-width:2.5!important;animation:fluye 1.4s linear infinite}
+@keyframes fluye{to{stroke-dashoffset:-44}}
+.termo{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:relative}
+.termo button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;line-height:1.5}
+.termo i{display:grid;place-items:center;width:100%;height:36px;border-radius:9px;color:#fff;font:700 14px/1 sans-serif;font-style:normal;opacity:.5;transition:.18s}
+.termo button[aria-pressed=true] i{opacity:1;transform:translateY(-3px);box-shadow:0 8px 16px -8px #000}
+.nota-t{font-size:11.5px;color:#777160;margin-top:10px;position:relative}
+.texto{white-space:pre-wrap;position:relative}
+.linea{position:relative;list-style:none}
+.linea li{position:relative;padding:0 0 18px 50px}
+.linea li::before{content:attr(data-n);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--goldl);display:grid;place-items:center;font-weight:700}
+.linea li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:var(--line)}
+.q{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:10px;position:relative}
+.q p{flex:1;font-family:"Shippori Mincho","Yu Mincho",serif;font-weight:600;font-size:16.5px}
+.q button{flex:none;font-size:11.5px;background:none;border:1px solid var(--line);border-radius:99px;padding:0 12px}
+.par{display:grid;gap:14px;margin:18px 0}
+.par .panel{margin:0}
+.tarea label{display:flex;gap:12px;align-items:flex-start;position:relative}
+.tarea input{width:20px;height:20px;flex:none;margin-top:5px;accent-color:var(--wine)}
+.trampa{background:#fbefe2;border-color:#d9a66a}
+.burb{padding:13px 16px;border-radius:18px;margin-bottom:10px;font-family:"Shippori Mincho","Yu Mincho",serif;font-weight:600;position:relative;max-width:88%}
+.burb:nth-of-type(odd){background:#f7e6e4;color:var(--wine);border-bottom-left-radius:4px}
+.burb:nth-of-type(even){background:#e5ecf5;color:#24466f;margin-left:auto;border-bottom-right-radius:4px}
+.mapas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}
+.mapas figure{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:11.5px;line-height:1.55}
+.mapas img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.mapas figcaption{padding:6px 8px 9px}
+.mapas b{color:var(--wine);display:block}
+.seg{display:flex;gap:8px;position:relative}
+.seg input{flex:1;min-width:0}
+.seg button{flex:none;border:0;border-radius:14px;background:var(--navy);color:#fff;padding:0 20px;font-weight:700}
+.acciones{display:flex;gap:10px;margin:8px 0 30px}
+.acciones button{flex:1;border:1px solid var(--navy);border-radius:99px;background:none;padding:10px;font-weight:700;font-size:14px}
+.tu{font-weight:700;color:var(--wine);margin-bottom:8px;position:relative}
+.hist button{display:flex;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;align-items:center;position:relative}
+.hist img{width:74px;height:48px;object-fit:cover;border-radius:7px;flex:none}
+.hist span{font-size:12.5px;line-height:1.6;overflow:hidden}
+.hist b{display:block;font-size:13.5px}
+.borrar{font-size:12px;background:none;border:0;text-decoration:underline;color:#777160;position:relative}
+footer{text-align:center;font-size:11.5px;color:#777160;padding:10px 16px 46px}
+@media(min-width:720px){.ciclo{grid-template-columns:1fr 170px 1fr;align-items:center}.par{grid-template-columns:1fr 1fr}.rel{grid-template-columns:repeat(6,1fr)}.panel{padding:28px 30px}.alerta .tel{grid-template-columns:repeat(4,1fr)}}
+@media print{body{background:#fff}.hero,.intake,.seguir,.acciones,.hist,footer,.q button{display:none!important}.panel,.portada,.alerta{box-shadow:none;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}*{animation:none!important}.alerta,.portada,.linea li::before,.termo i,.burb{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+
+<header class="hero">
+  <img src="hero.jpg" alt="">
+  <div class="wrap">
+    <div class="marca">人間関係アトラス</div>
+    <h1>マップ・コパイロット</h1>
+    <div class="regla">✦</div>
+    <p class="min">120の地図から、次の面談の道すじを描く</p>
+    <div class="sellos"><span>12の領域・120の地図</span><span>面談プランを約10秒で</span><span>PDFで保存できます</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel intake" id="intake">
+    <div class="paso"><b>1</b><h2>どんな関係ですか</h2></div>
+    <div class="rel" id="rel"></div>
+    <div class="paso"><b>2</b><h2>どのくらい続いていますか</h2><small>任意</small></div>
+    <div class="chips" id="dur"></div>
+    <div class="paso"><b>3</b><h2>何が起きていますか</h2></div>
+    <textarea id="caso" maxlength="1200" placeholder="例：家事の分担で毎週同じ喧嘩になる。妻は詰め寄り、夫は黙って部屋にこもる。"></textarea>
+    <div class="ej">例を入れる：<span id="ej"></span></div>
+    <button class="cta" id="abrir">地図を開く</button>
+    <p class="priv">個人が特定できる情報は入力しないでください（入力内容は外部のAIサービスで処理されます）。<br>AIによる提案です。診断は行いません。</p>
+  </section>
+
+  <section class="panel cargando" id="carga" hidden>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#b58a46" stroke-width="2"/><circle cx="60" cy="60" r="46" fill="none" stroke="#b58a46" stroke-width="1" stroke-dasharray="2 6"/><g class="aguja"><path d="M60 16L68 60H52z" fill="#832d3c"/><path d="M60 104L52 60h16z" fill="#111c3d"/></g><circle cx="60" cy="60" r="5" fill="#e3c98f"/></svg>
+    <p class="min" id="estado" role="status"></p>
+  </section>
+
+  <div id="aviso" role="alert"></div>
+  <div id="nota"></div>
+  <section class="panel hist" id="hist" hidden></section>
+</main>
+<footer>このページをブックマークしてください。ケースの記録は、この端末のブラウザにのみ保存されます。</footer>
+
 <script>
-const API="https://atlas-copilot-ja.jaryo-kr.workers.dev/api/chat",$=i=>document.getElementById(i);
-let k=new URLSearchParams(location.hash.slice(1)).get('k');
-try{if(k)localStorage.setItem('copiloto_k',k);else k=localStorage.getItem('copiloto_k')}catch(e){}
-let msgs=[];
-const EJ=["思春期の娘と母親が毎日ぶつかり、娘は部屋から出てこない。","結婚5年の夫婦。義母の口出しをめぐって喧嘩が続いている。","親の介護を一人で担う長女が、弟への怒りを抱えている。"];
-for(const x of EJ){const b=document.createElement('button');b.type='button';b.className='ej';b.textContent=x;b.onclick=()=>{$('t').value=x;$('t').focus()};$('ejemplos').append(b)}
-function burbuja(c,t){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('log').append(d);d.scrollIntoView({behavior:'smooth',block:'start'});return d}
-const ERR={codigo:'ご利用には、ご購入時にお届けしたリンクからアクセスしてください。',limite:'本日の利用回数の上限に達しました。明日またご利用ください。'};
-$('f').onsubmit=async ev=>{ev.preventDefault();const t=$('t').value.trim();if(!t)return;
- $('ejemplos').hidden=true;msgs.push({r:'u',t});burbuja('u',t);$('t').value='';$('e').disabled=true;const w=burbuja('a','地図を調べています…（10秒ほど）');
- try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k,msgs})});const j=await r.json();
-  if(!r.ok)throw j;w.textContent=j.texto;msgs.push({r:'a',t:j.texto});
-  if(j.texto.includes('【')&&j.mapas.length){const c=document.createElement('div');c.className='chips';c.textContent='参照した地図：'+j.mapas.map(m=>m.c+' '+m.t).join('／');w.append(c)}
- }catch(e){msgs.pop();$('t').value=t;w.textContent=ERR[e.error]||'うまく接続できませんでした。少し時間をおいて、もう一度お試しください。'}
- $('e').disabled=false};
-$('n').onclick=()=>{msgs=[];$('log').textContent='';$('ejemplos').hidden=false;$('t').value='';scrollTo(0,0)};
-if(!k)burbuja('a',ERR.codigo);
+const API="https://atlas-copilot-ja.jaryo-kr.workers.dev/api/chat";
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const REL=[["夫婦・パートナー","a07"],["母と子","a02"],["父と子","a03"],["義家族・親族","a06"],["介護・家族全体","a05"],["別れ・新しい一歩","a12"]];
+const DUR=["最近","数か月","1年以上","何年も"];
+const EJ=[["思春期の娘","思春期の娘と母親が毎日ぶつかり、娘は部屋から出てこない。",1],["義母の口出し","結婚5年の夫婦。義母の口出しをめぐって喧嘩が続いている。",3],["介護の怒り","親の介護を一人で担う長女が、弟への怒りを抱えている。",4]];
+const ERR={codigo:"ご利用には、ご購入時にお届けしたリンクからアクセスしてください。",limite:"本日の利用回数の上限に達しました。明日またご利用ください。"};
+let K=new URLSearchParams(location.hash.slice(1)).get("k");
+const guarda={get(n){try{return localStorage.getItem(n)}catch(e){return null}},set(n,v){try{localStorage.setItem(n,v)}catch(e){}}};
+if(K)guarda.set("copiloto_k",K);else K=guarda.get("copiloto_k");
+let rel="",dur="",actual=null;
+const casos=()=>{try{return JSON.parse(guarda.get("copiloto_casos"))||[]}catch(e){return[]}};
+const salvar=()=>{const l=casos().filter(c=>c.id!==actual.id);l.unshift(actual);guarda.set("copiloto_casos",JSON.stringify(l.slice(0,20)));historial()};
+const arte=c=>"a"+c.slice(1,3)+".jpg";
+
+function opciones(caja,lista,pintar,alElegir){
+  lista.forEach((x,i)=>{const b=el("button");b.type="button";b.setAttribute("aria-pressed","false");pintar(b,x);
+    b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";[...caja.children].forEach(o=>o.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed",on);alElegir(on?i:-1)};caja.append(b)});
+}
+opciones($("rel"),REL,(b,[t,a])=>{const i=el("img");i.src=a+".jpg";i.alt="";b.append(i,el("span","",t))},i=>rel=i<0?"":REL[i][0]);
+opciones($("dur"),DUR,(b,t)=>b.textContent=t,i=>dur=i<0?"":DUR[i]);
+EJ.forEach(([t,x,r])=>{const b=el("button","",t);b.type="button";b.onclick=()=>{$("caso").value=x;if($("rel").children[r].getAttribute("aria-pressed")!=="true")$("rel").children[r].click()};$("ej").append(b)});
+
+async function pedir(msgs){
+  const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({k:K,msgs})});
+  const j=await r.json();if(!r.ok)throw j;return j;
+}
+function fallo(e){$("aviso").replaceChildren(el("section","panel",ERR[e&&e.error]||"うまく接続できませんでした。少し時間をおいて、もう一度お試しください。"));$("aviso").scrollIntoView({behavior:"smooth",block:"center"})}
+
+const PASOS=["事例を読んでいます…","120の地図から探しています…","面談の道すじを描いています…"];
+$("abrir").onclick=async()=>{
+  const t=$("caso").value.trim();if(!t){$("caso").focus();return}
+  const caso=(rel?"関係："+rel+"\n":"")+(dur?"期間："+dur+"\n":"")+"状況："+t;
+  $("aviso").replaceChildren();$("nota").replaceChildren();$("intake").hidden=true;$("carga").hidden=false;$("hist").hidden=true;
+  let n=0;$("estado").textContent=PASOS[0];const reloj=setInterval(()=>$("estado").textContent=PASOS[Math.min(++n,2)],2600);
+  $("carga").scrollIntoView({behavior:"smooth",block:"center"});
+  try{const resp=await pedir([{r:"u",t:caso}]);
+    actual={id:Date.now(),fecha:new Date().toLocaleDateString("ja-JP"),resumen:t,msgs:[{r:"u",t:caso},{r:"a",t:resp.texto}],resp,extra:[],nivel:0,hecho:false};
+    mostrar();salvar();
+  }catch(e){$("intake").hidden=false;historial();fallo(e)}
+  clearInterval(reloj);$("carga").hidden=true;
+};
+
+function secciones(texto){
+  const p=texto.split(/【(.+?)】/),s={intro:p[0].trim(),orden:[]};
+  for(let i=1;i<p.length;i+=2){let c=(p[i+1]||"").trim();if(i+2>=p.length){const k=c.indexOf("\n\n");if(k>0){s.coda=c.slice(k).trim();c=c.slice(0,k)}}s[p[i]]=c;s.orden.push(p[i])}
+  return s;
+}
+const items=(t,corte)=>(t.includes("\n")?t:t.split(corte).join("\n")).split("\n").map(x=>x.replace(/^\s*(?:[・\-•]|\d+[.．、)]|第.段階[：:])\s*/,"").trim()).filter(Boolean);
+function panel(titulo,cls){const p=el("section","panel"+(cls?" "+cls:""));if(titulo)p.append(el("h3","tit",titulo));return p}
+
+function lazo(){
+  const d=document.createElement("div");
+  d.innerHTML='<svg class="lazo" viewBox="0 0 160 84" aria-hidden="true"><path stroke="#832d3c" d="M80 42C60 8 8 8 8 42s52 34 72 0"/><path stroke="#3d5c86" d="M80 42c20-34 72-34 72 0s-52 34-72 0"/><path class="flujo" d="M80 42C60 8 8 8 8 42s52 34 72 0c20-34 72-34 72 0s-52 34-72 0"/></svg>';
+  return d.firstChild;
+}
+function lado(cls,[nombre,sent,hace]){if(!hace){hace=sent;sent=""}const d=el("div","lado "+cls);d.append(el("h4","",nombre||""));if(sent)d.append(el("small","","感じていること"),el("div","",sent));if(hace)d.append(el("small","","してしまうこと"),el("div","",hace));return d}
+
+function mostrar(){
+  const {resp}=actual,f=resp.ficha,s=secciones(resp.texto),N=$("nota");N.replaceChildren();$("intake").hidden=true;$("hist").hidden=true;
+  if(s.orden.length){
+    const c=el("article","portada"),img=el("img"),pie=el("div");img.src=arte(f.c);img.alt="";
+    pie.append(el("span","cod","ケースノート｜地図 "+f.c),el("h2","",f.t));if(f.una)pie.append(el("p","",f.una));c.append(img,pie);N.append(c);
+  }
+  if(resp.riesgo&&s.orden.length){
+    const a=el("section","alerta");a.append(el("h3","","まず、安全の確認を"),el("div","","危険がある場合は、地図の作業より安全の確保を優先してください。同席面接は勧められません。"));
+    const t=el("div","tel");[["110","警察","110"],["119","救急","119"],["#8008","DV相談ナビ","%238008"],["0120-279-338","よりそいホットライン","0120279338"]].forEach(([n,q,h])=>{const l=el("a");l.href="tel:"+h;l.append(el("b","",n),document.createTextNode(q));t.append(l)});a.append(t);N.append(a);
+  }
+  if(s.intro&&!s.orden.length){const p=panel();p.append(el("div","texto",s.intro));N.append(p)}
+  if(s.orden.length&&f.a.length&&f.b.length){
+    const p=panel("ふたりの間で回っている流れ"),g=el("div","ciclo");g.append(lado("a",f.a),lazo(),lado("b",f.b));p.append(g);N.append(p);
+  }
+  if(s.orden.length&&f.ter.length===5){
+    const p=panel("いまの温度は"),g=el("div","termo");
+    ["#c9973f","#c2752f","#ad5130","#8f2f33","#661b2b"].forEach((color,i)=>{const b=el("button"),n=el("i","",String(i+1));n.style.background=color;b.type="button";b.setAttribute("aria-pressed",actual.nivel===i+1);b.append(n,document.createTextNode(f.ter[i]));
+      b.onclick=()=>{actual.nivel=i+1;[...g.children].forEach((o,k)=>o.setAttribute("aria-pressed",k===i));salvar()};g.append(b)});
+    p.append(g,el("p","nota-t","面談で当てはまる段階をタップすると、記録に残ります。"));N.append(p);
+  }
+  const usadas=new Set(["使う地図"]);
+  const toma=n=>{usadas.add(n);return s[n]};
+  let x;
+  if(x=toma("見立ての仮説")){const p=panel("見立ての仮説");p.append(el("div","texto",x));N.append(p)}
+  if(x=toma("面談の進め方")){const p=panel("面談の進め方"),u=el("ol","linea");items(x,/(?=第[一二三四123４]段階)/).forEach((t,i)=>{const li=el("li","",t);li.dataset.n=i+1;u.append(li)});p.append(u);N.append(p)}
+  if(x=toma("そのまま使える問い")){const p=panel("そのまま使える問い");items(x,/(?<=か。|[?？])/).forEach(t=>{const d=el("div","q"),b=el("button","","コピー");b.type="button";b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{b.textContent="コピー済";setTimeout(()=>b.textContent="コピー",1600)})};d.append(el("p","",t),b);p.append(d)});N.append(p)}
+  const tarea=toma("ペアワーク・宿題"),trampa=toma("気をつける落とし穴");
+  if(tarea||trampa){const g=el("div","par");
+    if(tarea){const p=panel("今回の宿題","tarea"),l=el("label"),c=el("input");c.type="checkbox";c.checked=actual.hecho;c.onchange=()=>{actual.hecho=c.checked;salvar()};l.append(c,el("span","",tarea.replace(/^・/,"")));p.append(l);g.append(p)}
+    if(trampa){const p=panel("落とし穴","trampa");p.append(el("div","texto",trampa.replace(/^・/,"")));g.append(p)}
+    N.append(g)}
+  s.orden.filter(n=>!usadas.has(n)&&!(resp.riesgo&&n.includes("安全"))).forEach(n=>{const p=panel(n);p.append(el("div","texto",s[n]));N.append(p)});
+  if(s.coda){const p=panel();p.append(el("div","texto",s.coda));N.append(p)}
+  if(s.orden.length){
+    const frases=f.rep.join("").match(/「[^」]+」/g)||[];
+    if(frases.length&&!resp.riesgo){const p=panel("仲直りのひとこと");frases.forEach(t=>p.append(el("div","burb",t)));N.append(p)}
+    const p=panel("参照した地図"),g=el("div","mapas");resp.mapas.forEach(m=>{const fg=el("figure"),i=el("img"),c=el("figcaption");i.src=arte(m.c);i.alt="";c.append(el("b","",m.c),document.createTextNode(m.t));fg.append(i,c);g.append(fg)});
+    if(s["使う地図"])p.append(el("p","texto",s["使う地図"]));p.append(g);N.append(p);
+  }
+  const sig=panel("続けて相談する","seguir"),ch=el("div","chips"),fila=el("div","seg"),inp=el("input"),env=el("button","","送る"),hilo=el("div");
+  inp.placeholder="例：相手が面談を嫌がるときは？";inp.maxLength=400;inp.setAttribute("aria-label","追加の質問");
+  const enviar=async q=>{if(!q||env.disabled)return;env.disabled=true;$("aviso").replaceChildren();const w=panel();w.append(el("p","tu",q),el("div","texto","考えています…"));hilo.append(w);
+    try{const r=await pedir([...actual.msgs,{r:"u",t:q}]);actual.msgs.push({r:"u",t:q},{r:"a",t:r.texto});actual.extra.push([q,r.texto]);w.lastChild.textContent=r.texto;inp.value="";salvar()}catch(e){w.remove();fallo(e)}env.disabled=false};
+  ["問いをあと3つ","抵抗されたときの返し方","次の回の進め方"].forEach(t=>{const b=el("button","",t);b.type="button";b.onclick=()=>enviar(t);ch.append(b)});
+  env.type="button";env.onclick=()=>enviar(inp.value.trim());inp.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)enviar(inp.value.trim())};
+  actual.extra.forEach(([q,a])=>{const w=panel();w.append(el("p","tu",q),el("div","texto",a));hilo.append(w)});
+  fila.append(inp,env);sig.append(ch,fila);N.append(hilo,sig);
+  const ac=el("div","acciones"),pdf=el("button","","PDFで保存"),nuevo=el("button","","新しいケース");pdf.type=nuevo.type="button";pdf.onclick=()=>print();
+  nuevo.onclick=()=>{N.replaceChildren();$("aviso").replaceChildren();$("intake").hidden=false;$("caso").value="";historial();$("intake").scrollIntoView({behavior:"smooth"})};
+  ac.append(pdf,nuevo);N.append(ac);N.firstChild.scrollIntoView({behavior:"smooth"});
+}
+
+function historial(){
+  const l=casos(),h=$("hist");h.replaceChildren();h.hidden=!l.length||!$("intake")||$("intake").hidden;if(!l.length)return;
+  h.append(el("h3","tit","これまでのケース"));
+  l.forEach(c=>{const b=el("button"),i=el("img"),s=el("span");b.type="button";i.src=arte(c.resp.ficha.c);i.alt="";s.append(el("b","",c.fecha+"｜"+c.resp.ficha.t),document.createTextNode(c.resumen.slice(0,44)));b.append(i,s);b.onclick=()=>{actual=c;mostrar()};h.append(b)});
+  const x=el("button","borrar","記録をすべて消す");x.type="button";x.onclick=()=>{if(confirm("この端末のケース記録をすべて消しますか？")){guarda.set("copiloto_casos","[]");historial()}};h.append(x);
+}
+historial();
+if(!K){$("abrir").disabled=true;fallo({error:"codigo"})}
 </script>
+</html>
