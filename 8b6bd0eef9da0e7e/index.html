@@ -17,7 +17,7 @@ button.n{background:none;border:1px solid #14245a;color:#14245a;border-radius:10
 <div class="b"><button class="e" id="e">送信する</button><button type="button" class="n" id="n">新しい事例</button></div></div></form>
 <script>
 const API="https://atlas-copilot-ja.jaryo-kr.workers.dev/api/chat",$=i=>document.getElementById(i);
-let k=new URLSearchParams(location.search).get('k');
+let k=new URLSearchParams(location.hash.slice(1)).get('k');
 try{if(k)localStorage.setItem('copiloto_k',k);else k=localStorage.getItem('copiloto_k')}catch(e){}
 let msgs=[];
 const EJ=["思春期の娘と母親が毎日ぶつかり、娘は部屋から出てこない。","結婚5年の夫婦。義母の口出しをめぐって喧嘩が続いている。","親の介護を一人で担う長女が、弟への怒りを抱えている。"];
